@@ -1,0 +1,3 @@
+"use client";
+import {useEffect,useState} from "react";import {soundEngine,SoundName} from "@/lib/soundEngine";
+export function useSound(){const [enabled,setEnabled]=useState(true);const [volume,setVolume]=useState(50);useEffect(()=>{try{setEnabled(localStorage.getItem("soundEnabled")!=="false");setVolume(Number(localStorage.getItem("soundVolume")??50))}catch{}},[]);useEffect(()=>{soundEngine.enabled=enabled;soundEngine.volume=volume/100;try{localStorage.setItem("soundEnabled",String(enabled));localStorage.setItem("soundVolume",String(volume))}catch{}},[enabled,volume]);return{enabled,volume,setVolume,toggle:()=>setEnabled(x=>!x),play:(n:SoundName)=>soundEngine.play(n)}}
