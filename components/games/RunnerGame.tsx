@@ -8,6 +8,7 @@ import { useSound } from "@/hooks/useSound";
 import { useGameMusic } from "@/hooks/useGameMusic";
 import { GameFrame, Result } from "./GameFrame";
 import { ProgressBar } from "@/components/shared/ProgressBar";
+import { withBasePath } from "@/lib/basePath";
 
 export function RunnerGame() {
   const [phase, setPhase] = useState<"playing" | "done">("playing"),
@@ -139,7 +140,7 @@ export function RunnerGame() {
               aria-hidden="true"
             >
               <Image
-                src="/assets/runner-sprite-v3.png"
+                src={withBasePath("/assets/runner-sprite-v3.png")}
                 alt=""
                 width={1024}
                 height={1536}

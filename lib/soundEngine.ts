@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/basePath";
+
 export type SoundName =
   | "uiClick"
   | "gameStart"
@@ -162,7 +164,7 @@ class SoundEngine {
     this.stopMusic();
     if (typeof window === "undefined") return;
     this.musicName = name;
-    this.music = new Audio(musicFiles[name]);
+    this.music = new Audio(withBasePath(musicFiles[name]));
     this.music.loop = true;
     this.music.preload = "auto";
     this.music.volume = this._enabled ? this._volume * MUSIC_VOLUME_RATIO : 0;

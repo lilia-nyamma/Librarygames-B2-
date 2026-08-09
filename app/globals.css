@@ -45,9 +45,9 @@ h3,
 }
 .home {
   min-height: 100vh;
-  background:
-    linear-gradient(#02030555, #020305bb),
-    url("/assets/home-background.png") center/cover fixed;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
   padding: 2.5vh 4vw;
 }
 .cabinet {

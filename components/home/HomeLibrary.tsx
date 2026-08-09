@@ -4,6 +4,7 @@ import { useState } from "react";
 import { HelpCircle, Play } from "lucide-react";
 import { Modal } from "@/components/shared/Modal";
 import { SoundToggle } from "@/components/shared/SoundToggle";
+import { withBasePath } from "@/lib/basePath";
 
 const games = [
   {
@@ -38,7 +39,12 @@ const games = [
 export function HomeLibrary() {
   const [help, setHelp] = useState<(typeof games)[number] | null>(null);
   return (
-    <main className="home">
+    <main
+      className="home"
+      style={{
+        backgroundImage: `linear-gradient(#02030555, #020305bb), url('${withBasePath("/assets/home-background.png")}')`,
+      }}
+    >
       <SoundToggle />
       <section className="cabinet">
         <header>
@@ -54,7 +60,7 @@ export function HomeLibrary() {
               key={game.slug}
               aria-label={`${game.title} vs ${game.versus}, ${game.name}`}
               style={{
-                backgroundImage: `url('${game.image}')`,
+                backgroundImage: `url('${withBasePath(game.image)}')`,
               }}
             >
               <div className="card-copy">

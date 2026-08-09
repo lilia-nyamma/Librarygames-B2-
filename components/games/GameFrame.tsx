@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { SoundToggle } from "@/components/shared/SoundToggle";
 import { Modal } from "@/components/shared/Modal";
 import { useSound } from "@/hooks/useSound";
+import { withBasePath } from "@/lib/basePath";
 export function GameFrame({
   theme,
   title,
@@ -30,13 +31,15 @@ export function GameFrame({
         if (target.closest("button, a")) snd.play("uiClick");
       }}
       style={{
-        backgroundImage: `linear-gradient(90deg,rgba(2,4,8,.52),rgba(2,4,8,.18)),url(${image})`,
+        backgroundImage: `linear-gradient(90deg,rgba(2,4,8,.52),rgba(2,4,8,.18)),url(${withBasePath(image)})`,
       }}
     >
       <div className="game-top">
         <button
           className="back"
-          onClick={() => (active ? setLeave(true) : location.assign("/"))}
+          onClick={() =>
+            active ? setLeave(true) : location.assign(withBasePath("/"))
+          }
         >
           <ArrowLeft /> Library
         </button>
